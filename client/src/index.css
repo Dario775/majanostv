@@ -1,0 +1,326 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  /* Premium Streaming - Colores exactos de Stitch */
+  --primary: #eccb13;
+  --primary-foreground: #0a0a05;
+  --sidebar-primary: #eccb13;
+  --sidebar-primary-foreground: #0a0a05;
+  --chart-1: #eccb13;
+  --chart-2: #d4b511;
+  --chart-3: #bca00f;
+  --chart-4: #a48b0d;
+  --chart-5: #8c760b;
+  --radius: 0.5rem;
+  --background: #0a0a05;
+  --foreground: #f8f8f6;
+  --card: #1a180a;
+  --card-foreground: #f8f8f6;
+  --popover: #1a180a;
+  --popover-foreground: #f8f8f6;
+  --secondary: #1a180a;
+  --secondary-foreground: #e5e5e3;
+  --muted: #2a2810;
+  --muted-foreground: #94a3b8;
+  --accent: #eccb13;
+  --accent-foreground: #0a0a05;
+  --destructive: #dc2626;
+  --destructive-foreground: #fef2f2;
+  --border: rgba(236, 203, 19, 0.1);
+  --input: #1a180a;
+  --ring: #eccb13;
+  --sidebar: rgba(26, 24, 10, 0.7);
+  --sidebar-foreground: #f8f8f6;
+  --sidebar-accent: #eccb13;
+  --sidebar-accent-foreground: #0a0a05;
+  --sidebar-border: rgba(236, 203, 19, 0.1);
+  --sidebar-ring: #eccb13;
+}
+
+.dark {
+  --primary: #eccb13;
+  --primary-foreground: #0a0a05;
+  --sidebar-primary: #eccb13;
+  --sidebar-primary-foreground: #0a0a05;
+  --background: #0a0a05;
+  --foreground: #f8f8f6;
+  --card: #1a180a;
+  --card-foreground: #f8f8f6;
+  --popover: #1a180a;
+  --popover-foreground: #f8f8f6;
+  --secondary: #1a180a;
+  --secondary-foreground: #e5e5e3;
+  --muted: #2a2810;
+  --muted-foreground: #94a3b8;
+  --accent: #eccb13;
+  --accent-foreground: #0a0a05;
+  --destructive: #dc2626;
+  --destructive-foreground: #fef2f2;
+  --border: rgba(236, 203, 19, 0.1);
+  --input: #1a180a;
+  --ring: #eccb13;
+  --chart-1: #eccb13;
+  --chart-2: #d4b511;
+  --chart-3: #bca00f;
+  --chart-4: #a48b0d;
+  --chart-5: #8c760b;
+  --sidebar: rgba(26, 24, 10, 0.7);
+  --sidebar-foreground: #f8f8f6;
+  --sidebar-accent: #eccb13;
+  --sidebar-accent-foreground: #0a0a05;
+  --sidebar-border: rgba(236, 203, 19, 0.1);
+  --sidebar-ring: #eccb13;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Spline Sans', sans-serif;
+  }
+
+  .font-display {
+    font-family: 'Spline Sans', sans-serif;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
+
+/* ===== Stitch Premium Streaming Utilities ===== */
+
+.glass-panel {
+  background: rgba(26, 24, 10, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(236, 203, 19, 0.1);
+}
+
+.hero-gradient {
+  background: linear-gradient(to right, #0a0a05 10%, rgba(10, 10, 5, 0.4) 50%, rgba(10, 10, 5, 0) 100%),
+    linear-gradient(to top, #0a0a05 5%, rgba(10, 10, 5, 0) 40%);
+}
+
+/* ===== TV & Remote Control Focus States ===== */
+
+/* Focus ring for D-pad / remote navigation */
+*:focus-visible {
+  outline: 2px solid rgba(236, 203, 19, 0.8);
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* Remove tap highlight on touch devices */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* TV-optimized: scale up on very large screens (4K TVs) */
+@media (min-width: 2560px) {
+  html {
+    font-size: 20px;
+  }
+}
+
+@media (min-width: 3840px) {
+  html {
+    font-size: 24px;
+  }
+}
+
+/* Safe area for notched phones (iPhone X+, etc) */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.safe-top {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* Touch-friendly: only enforce on primary nav/action buttons, not filter pills */
+
+/* TV cursor: larger pointer for big screens */
+@media (min-width: 2560px) {
+
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  a[href]:focus-visible {
+    outline-width: 4px;
+    outline-offset: 6px;
+    transform: scale(1.03);
+    transition: all 0.2s ease;
+  }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ===== Hero Carousel Animations ===== */
+
+@keyframes hero-shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float-subtle {
+
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes pulse-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(236, 203, 19, 0.2);
+  }
+
+  50% {
+    box-shadow: 0 0 40px rgba(236, 203, 19, 0.4);
+  }
+}
+
+.hero-play-btn:hover {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Smooth text reveal */
+.hero-text-reveal {
+  animation: hero-text-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hero-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Skeleton loader shimmer */
+.skeleton-shimmer {
+  background: linear-gradient(90deg,
+      rgba(255, 255, 255, 0.03) 25%,
+      rgba(255, 255, 255, 0.08) 50%,
+      rgba(255, 255, 255, 0.03) 75%);
+  background-size: 200% 100%;
+  animation: hero-shimmer 1.5s ease-in-out infinite;
+}
+
+/* Noise texture overlay */
+.noise-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.015;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+}
